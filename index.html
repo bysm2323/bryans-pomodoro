@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bryan's Pomodoro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero" aria-label="Pomodoro timer">
+        <div class="hero__image" aria-hidden="true"></div>
+        <div class="hero__overlay"></div>
+
+        <nav class="topbar" aria-label="Page">
+          <a class="brand" href="#" aria-label="Bryan's Pomodoro home">
+            <span class="brand__mark"></span>
+            <span>Bryan's Pomodoro</span>
+          </a>
+          <div class="ambient-toggle" aria-label="Ambient sound">
+            <button class="icon-button" type="button" id="soundButton" aria-pressed="false">
+              <span aria-hidden="true">♪</span>
+            </button>
+          </div>
+        </nav>
+
+        <div class="hero__content">
+          <div class="intro">
+            <p class="eyebrow">soft focus studio</p>
+            <h1>Make time feel gentle.</h1>
+            <p class="intro__copy">
+              A cozy Pomodoro space for deep work, tiny breaks, and pretty little wins.
+            </p>
+          </div>
+
+          <section class="timer-panel" aria-label="Current focus session">
+            <div class="mode-tabs" role="tablist" aria-label="Timer mode">
+              <button class="mode-tab is-active" type="button" data-mode="focus" role="tab">
+                Focus
+              </button>
+              <button class="mode-tab" type="button" data-mode="short" role="tab">
+                Short break
+              </button>
+              <button class="mode-tab" type="button" data-mode="long" role="tab">
+                Long break
+              </button>
+            </div>
+
+            <div class="timer-face" aria-live="polite">
+              <svg class="progress-ring" viewBox="0 0 220 220" aria-hidden="true">
+                <circle class="progress-ring__track" cx="110" cy="110" r="96"></circle>
+                <circle class="progress-ring__bar" cx="110" cy="110" r="96"></circle>
+              </svg>
+              <div class="timer-face__inner">
+                <p id="modeLabel">Focus time</p>
+                <strong id="timeDisplay">25:00</strong>
+                <span id="statusText">Ready when you are</span>
+              </div>
+            </div>
+
+            <div class="controls" aria-label="Timer controls">
+              <button class="control-button control-button--primary" type="button" id="startPause">
+                Start
+              </button>
+              <button class="control-button" type="button" id="resetButton">Reset</button>
+            </div>
+
+            <div class="session-stats" aria-label="Session progress">
+              <div>
+                <span id="sessionCount">0</span>
+                <p>sessions</p>
+              </div>
+              <div>
+                <span id="focusMinutes">0</span>
+                <p>focus min</p>
+              </div>
+              <div>
+                <span id="cycleHint">1/4</span>
+                <p>cycle</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="Focus planning">
+        <div class="workspace__header">
+          <div>
+            <p class="eyebrow">today's tiny promise</p>
+            <h2>Choose one lovely thing to finish.</h2>
+          </div>
+          <button class="text-button" type="button" id="clearTasks">Clear done</button>
+        </div>
+
+        <div class="planner">
+          <form class="task-form" id="taskForm">
+            <label for="taskInput">Focus intention</label>
+            <div class="task-form__row">
+              <input
+                id="taskInput"
+                type="text"
+                maxlength="80"
+                placeholder="e.g. draft the intro, review notes, tidy inbox"
+              />
+              <button class="icon-button icon-button--solid" type="submit" aria-label="Add task">
+                +
+              </button>
+            </div>
+          </form>
+
+          <ul class="task-list" id="taskList" aria-label="Focus intentions">
+            <li>
+              <label>
+                <input type="checkbox" />
+                <span>Pick the first task and begin softly</span>
+              </label>
+            </li>
+            <li>
+              <label>
+                <input type="checkbox" />
+                <span>Take a real break when the timer blooms</span>
+              </label>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
